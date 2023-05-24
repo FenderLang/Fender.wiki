@@ -2,7 +2,7 @@ Welcome to the Fender wiki! Here you can find information about the purpose of F
 
 ## Table of contents
 
-(TODO) About
+[About](https://github.com/FenderLang/Fender/wiki/About)
 
 (TODO) Learning Fender
 
