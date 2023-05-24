@@ -65,7 +65,7 @@ f(2) # This will evaluate to 4, much like how 1 + 1 evaluates to 2
 
 This calls `f` and supplies the value `2` to fill in for the parameter `x`, which is then doubled and returned to us.
 
-## Syntax Sugar
+## A bit of sugar
 
 However, there's a simpler way to write this function. In Fender, the last line of a function will be implicitly returned, even if the `return` keyword is not used. So we can define our function like this, and have it behave exactly the same:
 
