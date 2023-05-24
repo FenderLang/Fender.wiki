@@ -71,4 +71,5 @@ However, there's a simpler way to write this function. In Fender, the last line 
 $f = (x) {x * 2}
 ```
 
-A bit cleaner, since we don't have to type out `return`, and since the function body is so short, removing the line breaks makes sense too.
+A bit cleaner, since we don't have to type out `return`, and since the function is so short, removing the line breaks makes sense too.
+
