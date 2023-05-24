@@ -65,6 +65,8 @@ f(2) # This will evaluate to 4, much like how 1 + 1 evaluates to 2
 
 This calls `f` and supplies the value `2` to fill in for the parameter `x`, which is then doubled and returned to us.
 
+## Syntax Sugar
+
 However, there's a simpler way to write this function. In Fender, the last line of a function will be implicitly returned, even if the `return` keyword is not used. So we can define our function like this, and have it behave exactly the same:
 
 ```fndr
@@ -73,3 +75,23 @@ $f = (x) {x * 2}
 
 A bit cleaner, since we don't have to type out `return`, and since the function is so short, removing the line breaks makes sense too.
 
+We can make the function even shorter, though. If your function takes no parameters, or only takes one, then you can omit the parameter list in parentheses at the beginning, using `$` to refer to the input:
+
+```fndr
+$f = {$ * 2}
+```
+
+This will again be functionally identical to our previous function, just requiring a little less code. This is helpful when you need to define a function inline (as part of a larger expression, not being assigned to a variable), which happens fairly often in Fender.
+
+Another quirk of Fender is that it allows you to call any function as a _tail call_. This is just an alternative way of writing the function that allows you to write the data first and then the function, which can read more naturally. We can use the tail call syntax with the function we defined above:
+
+```
+2.f() # This will be 4
+2.f().f() # This will be 8
+```
+
+Note that `f(2)` and `2.f()` are exactly identical, the only difference is readability. `f(a)` will always be identical to `a.f()`, `f(a, b)` will always be identical to `a.f(b)`, and `f(f(a))` will always be identical to `a.f().f()`.
+
+The usefulness of this is best demonstrated by introducing two simple standard library functions (those which are provided by default), `trim` and `lower`. When sanitizing text, it is common to want to remove leading and trailing spaces, line breaks and tabs, as well as converting everything to lower case. If you had a string stored in a variable called `str`, you could perform this operation like `lower(trim(str))`. `trim` is a standard library function which removes leading and trailing whitespace characters, and `lower` is a standard library function which converts every character in a string to lowercase.
+
+`lower(trim(str))` is perfectly readable, but som
