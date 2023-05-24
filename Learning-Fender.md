@@ -94,4 +94,6 @@ Note that `f(2)` and `2.f()` are exactly identical, the only difference is reada
 
 The usefulness of this is best demonstrated by introducing two simple standard library functions (those which are provided by default), `trim` and `lower`. When sanitizing text, it is common to want to remove leading and trailing spaces, line breaks and tabs, as well as converting everything to lower case. If you had a string stored in a variable called `str`, you could perform this operation like `lower(trim(str))`. `trim` is a standard library function which removes leading and trailing whitespace characters, and `lower` is a standard library function which converts every character in a string to lowercase.
 
-`lower(trim(str))` is perfectly readable, but som
+Example input and output: ` Hello, my name is John    ` -> `hello, my name is john`
+
+`lower(trim(str))` is perfectly readable, but something strange is happening here that feels unnatural - when reading this left-to-right, you end up reading the _last_ operation first, followed by the first operation, and then the data. This is not typically how we conceptualize or communicate processes. `str.trim().lower()` performs the same task, but it places the data first, followed by the first operation to be performed on it, and then the second. For longer chains of operations, this syntax can make it much easier to understand what is happening.
