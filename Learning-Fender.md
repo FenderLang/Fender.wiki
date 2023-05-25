@@ -2,7 +2,7 @@ Fender is designed to be a very easy language to pick up, regardless of your lev
 
 # Getting Started
 
-To begin with Fender, you will first need it installed. Since Fender is currently in beta, you will need to build it yourself in order to use it. First, clone the repository by either running `git clone https://github.com/FenderLang/Fender`, or by [downloading the code as a zip](https://github.com/FenderLang/Fender/archive/refs/heads/master.zip) and extracting it into a repository.
+To begin with Fender, you will first need it installed. Since Fender is currently in beta, you will need to build it yourself in order to use it. First, clone the repository by either running `git clone https://github.com/FenderLang/Fender`, or by [downloading the code as a zip](https://github.com/FenderLang/Fender/archive/refs/heads/master.zip) and extracting it into a folder.
 
 From there, make sure that you have Rust installed - it can be installed at https://rustup.rs. You can then open a terminal and navigate to the project folder, and run `cargo build --release` in order to build the Fender binary, which will then be located in `target/release`. Alternatively, you can run Fender directly from the terminal with `cargo run --release`, which will open it as a REPL. To run a specific Fender file, you can either build the binary and run `(/path/to/)fender file.fndr` or run it directly with `cargo run --release -- file.fndr`.
 
@@ -22,7 +22,7 @@ Another common data type is `Float`. This is short for floating-point number, wh
 
 Next are booleans, called `Bool` in Fender. Booleans have only two states, true or false. They are used to represent yes/no values, among other things, and are one of the most common types you will encounter when coding. You can use logical operations such as `&&` and `||`, which are the logical AND and logical OR operations respectively. `true && true` is read as "true AND true", whose output is `true`. `true && false` would have an output of `false`.
 
-After that are strings, which will be the final "basic" data type. They represent text data, like the (raw) contents of article or a person's name. You can create a string in Fender by surrounding any text with quotes, like `"Hello, world!"`. That string will contain the literal text `Hello, world!`.
+After that are strings, which will be the final "basic" data type. They represent text data, like the (raw) contents of this article or a person's name. You can create a string in Fender by surrounding any text with quotes, like `"Hello, world!"`. That string will contain the literal text `Hello, world!`.
 
 There are many more data types in Fender, but these are the most common and fundamental ones.
 
